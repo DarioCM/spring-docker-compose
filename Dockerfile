@@ -1,4 +1,11 @@
-FROM ubuntu:latest
-LABEL authors="darko"
+ FROM openjdk:17
 
-ENTRYPOINT ["top", "-b"]
+ WORKDIR /myAPP
+
+ COPY ./target/transaction-service.jar /myAPP
+
+ EXPOSE 8181
+
+ CMD ["java", "-jar", "transaction-service.jar"]
+
+
